@@ -1,0 +1,182 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Preserve Dimensions"
+        Width="480"
+        Height="310"
+        MinWidth="480"
+        MinHeight="310"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        FontFamily="Segoe UI"
+        FontSize="12"
+        Foreground="#172033">
+    <Window.Resources>
+        <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#F4F6F8" />
+        <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#0C1E3F" />
+        <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#18345F" />
+        <SolidColorBrush x:Key="SoftFillBrush" Color="#E8EDF3" />
+        <SolidColorBrush x:Key="SelectionBrush" Color="#E7EEF8" />
+        <SolidColorBrush x:Key="BorderBrush" Color="#D0D7DE" />
+        <SolidColorBrush x:Key="TextBrush" Color="#172033" />
+        <SolidColorBrush x:Key="MutedTextBrush" Color="#667085" />
+        <Style x:Key="OptionButton" TargetType="Button">
+            <Setter Property="Height" Value="74" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="optionBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="14,10">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="optionBorder" Property="Background" Value="{StaticResource SelectionBrush}" />
+                                <Setter TargetName="optionBorder" Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="optionBorder" Property="Background" Value="{StaticResource SoftFillBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Border CornerRadius="14"
+            Background="{StaticResource WindowBackgroundBrush}"
+            BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Border x:Name="TitleBar"
+                    Grid.Row="0"
+                    Background="{StaticResource WindowBackgroundBrush}"
+                    CornerRadius="14,14,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition Width="42" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Margin="14,0,0,0"
+                               VerticalAlignment="Center"
+                               FontSize="14"
+                               FontWeight="ExtraLight"
+                               Text="Merge Floors" />
+                    <Button x:Name="closeButton"
+                            Grid.Column="1"
+                            Content="close"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Foreground="{StaticResource TextBrush}"
+                            FontSize="13"
+                            FontWeight="ExtraLight"
+                            Cursor="Hand" />
+                </Grid>
+            </Border>
+            <Border Grid.Row="1"
+                    Margin="10,0,10,10"
+                    Padding="16"
+                    CornerRadius="10"
+                    Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="14" />
+                        <RowDefinition Height="74" />
+                        <RowDefinition Height="10" />
+                        <RowDefinition Height="74" />
+                    </Grid.RowDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Do you want to preserve these dimensions?"
+                                   FontSize="14"
+                                   FontWeight="SemiBold" />
+                        <TextBlock x:Name="messageText"
+                                   Margin="0,5,0,0"
+                                   Foreground="{StaticResource MutedTextBrush}"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Button x:Name="yesOptionButton"
+                            Grid.Row="2"
+                            Style="{StaticResource OptionButton}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="34" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="24"
+                                    Height="24"
+                                    CornerRadius="12"
+                                    Background="{StaticResource PrimaryBrush}"
+                                    VerticalAlignment="Center">
+                                <TextBlock Text="✓"
+                                           Foreground="White"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="Yes, please keep my dimensions"
+                                           FontWeight="SemiBold"
+                                           FontSize="13" />
+                                <TextBlock Margin="0,4,0,0"
+                                           Text="Recreate valid dimension chains after the floors are merged."
+                                           Foreground="{StaticResource MutedTextBrush}" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+                    <Button x:Name="noOptionButton"
+                            Grid.Row="4"
+                            Style="{StaticResource OptionButton}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="34" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="24"
+                                    Height="24"
+                                    CornerRadius="12"
+                                    Background="{StaticResource SoftFillBrush}"
+                                    BorderBrush="{StaticResource BorderBrush}"
+                                    BorderThickness="1"
+                                    VerticalAlignment="Center">
+                                <TextBlock Text="×"
+                                           Foreground="{StaticResource MutedTextBrush}"
+                                           FontSize="15"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="No, please delete my dimensions"
+                                           FontWeight="SemiBold"
+                                           FontSize="13" />
+                                <TextBlock Margin="0,4,0,0"
+                                           Text="Dimensions referencing the selected floors will not be preserved."
+                                           Foreground="{StaticResource MutedTextBrush}" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

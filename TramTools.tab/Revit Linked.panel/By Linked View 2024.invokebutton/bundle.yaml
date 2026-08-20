@@ -1,0 +1,7 @@
+title: "By\nLinked View"
+tooltip: "Set a loaded Revit Link to By Linked View across host Views."
+author: "Nguyen Duc Tram"
+min_revit_version: "2024"
+max_revit_version: "2024"
+assembly: "2024/TramTools.dll"
+command_class: "TramTools.Print.ByLinkedViewCommand"

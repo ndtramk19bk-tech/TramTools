@@ -1,0 +1,31 @@
+TramTools Binary Freeware License 1.0
+
+Copyright (c) 2026 Nguyen Duc Tram. All rights reserved.
+
+Permission is granted to any individual or organization to install and use the
+unmodified TramTools binary extension, free of charge, for personal,
+educational, or commercial Revit work, without account registration,
+subscription, feature restriction, or usage limit.
+
+This license does not grant access to, or rights in, the TramTools source code.
+You may not sell, sublicense, modify, repackage, impersonate the author of, or
+distribute modified versions of TramTools. You may not reverse engineer,
+decompile, or disassemble TramTools except to the limited extent that such a
+restriction is prohibited by applicable law.
+
+Redistribution of the original, unmodified package is permitted only when the
+copyright notice, this license, TELEMETRY.md, and THIRD_PARTY_NOTICES.md remain
+included and the package is provided free of charge.
+
+TramTools contains third-party components governed by their own licenses.
+Those notices and licenses are identified in THIRD_PARTY_NOTICES.md and remain
+in effect independently of this license.
+
+TramTools uses anonymous, best-effort usage telemetry for product development
+as described in TELEMETRY.md. Telemetry does not control access to any feature.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE
+LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM, OUT OF, OR IN
+CONNECTION WITH THE SOFTWARE OR ITS USE.

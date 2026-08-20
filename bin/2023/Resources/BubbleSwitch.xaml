@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Grid and Level Heads"
+    Height="480"
+    Width="430"
+    WindowStartupLocation="CenterScreen"
+    ResizeMode="NoResize"
+    WindowStyle="None"
+    AllowsTransparency="True"
+    Background="Transparent">
+    <Window.Resources>
+        <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#F4F6F8" />
+        <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#0C1E3F" />
+        <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#18345F" />
+        <SolidColorBrush x:Key="SoftFillBrush" Color="#E8EDF3" />
+        <SolidColorBrush x:Key="SoftHoverBrush" Color="#DCE4EE" />
+        <SolidColorBrush x:Key="BorderBrush" Color="#D0D7DE" />
+        <SolidColorBrush x:Key="TextBrush" Color="#172033" />
+        <SolidColorBrush x:Key="MutedTextBrush" Color="#667085" />
+        <SolidColorBrush x:Key="DisabledTextBrush" Color="#98A2B3" />
+
+        <Style x:Key="TitleText" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="ExtraLight" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+        </Style>
+
+        <Style x:Key="SectionTitleText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+        </Style>
+
+        <Style x:Key="CaptionText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Foreground" Value="{StaticResource MutedTextBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="Background" Value="{StaticResource SoftFillBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd"
+                                CornerRadius="6"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource SoftHoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.55" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource ModernButton}">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd"
+                                CornerRadius="6"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource PrimaryHoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.55" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CloseButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="ExtraLight" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BigCheckBox" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Width" Value="30" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Grid Width="30" Height="30">
+                            <Border x:Name="box"
+                                    CornerRadius="5"
+                                    Background="White"
+                                    BorderBrush="#AAB4C0"
+                                    BorderThickness="1.25" />
+                            <Path x:Name="check"
+                                  Stroke="{StaticResource PrimaryBrush}"
+                                  StrokeThickness="2.4"
+                                  Data="M 6 14 L 12 20 L 24 7"
+                                  Visibility="Collapsed" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="check" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernGroupBox" TargetType="GroupBox">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="GroupBox">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0"
+                                       Text="{TemplateBinding Header}"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextBrush}"
+                                       Margin="2,0,0,6" />
+                            <Border Grid.Row="1"
+                                    Background="#FAFBFC"
+                                    BorderBrush="{StaticResource BorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="8"
+                                    Padding="8">
+                                <ContentPresenter />
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernListBox" TargetType="ListBox">
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="14"
+            Background="{StaticResource WindowBackgroundBrush}"
+            BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border x:Name="TitleBar"
+                    Grid.Row="0"
+                    Background="{StaticResource WindowBackgroundBrush}"
+                    CornerRadius="14,14,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition Width="32" />
+                        <ColumnDefinition Width="44" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Grid and Level Heads"
+                               Margin="14,0,0,0"
+                               Style="{StaticResource TitleText}" />
+                    <TextBlock Grid.Column="1"
+                               Text="?"
+                               FontSize="16"
+                               VerticalAlignment="Center"
+                               TextAlignment="Center"
+                               Cursor="Help"
+                               Foreground="{StaticResource PrimaryBrush}">
+                        <TextBlock.ToolTip>
+                            <Border Background="White"
+                                    BorderBrush="{StaticResource BorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="4"
+                                    Padding="10">
+                                <StackPanel>
+                                    <TextBlock Text="Grid and Level Heads" FontWeight="SemiBold" />
+                                    <TextBlock Text="Version 1" Foreground="{StaticResource MutedTextBrush}" />
+                                    <Separator Margin="0,6" />
+                                    <TextBlock Text="tram.ngdc@gmail.com" />
+                                    <TextBlock Text="Copyright 2026 @ Tram Nguyen"
+                                    Foreground="{StaticResource MutedTextBrush}" />
+                                </StackPanel>
+                            </Border>
+                        </TextBlock.ToolTip>
+                    </TextBlock>
+                    <Button x:Name="btnClose"
+                            Grid.Column="2"
+                            Content="close"
+                            Style="{StaticResource CloseButton}" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="1"
+                    Margin="10,4,10,10"
+                    Padding="14"
+                    Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10">
+                <StackPanel>
+                    <TextBlock Text="Bubble visibility" Style="{StaticResource SectionTitleText}" />
+                    <TextBlock Text="Choose target view scope, then switch grid and level heads by side."
+                               Margin="0,4,0,12"
+                               Style="{StaticResource CaptionText}" />
+
+                    <Border Padding="10"
+                            Margin="0,0,0,12"
+                            Background="#FAFBFC"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <RadioButton x:Name="rbActiveView"
+                                         Grid.Column="0"
+                                         Content="Active View"
+                                         GroupName="ApplyMode"
+                                         IsChecked="True" HorizontalAlignment="Center"
+
+                                         />
+                            <RadioButton x:Name="rbSelectedViews"
+                                         Grid.Column="2"
+                                         Content="Selected Views"
+                                         GroupName="ApplyMode" HorizontalAlignment="Center"
+
+                                         />
+                        </Grid>
+                    </Border>
+
+                    <Border Padding="12"
+                            Margin="0,0,0,12"
+                            Background="#FAFBFC"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                        <Grid Width="240" Height="190" HorizontalAlignment="Center">
+                            <Line X1="120" Y1="37" X2="120" Y2="153" Stroke="#AAB4C0" StrokeDashArray="4 4" />
+                            <Line X1="57" Y1="95" X2="183" Y2="95" Stroke="#AAB4C0" StrokeDashArray="4 4" />
+                            <TextBlock Text="Top" Margin="145,24,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="{StaticResource MutedTextBrush}" FontSize="11" />
+                            <TextBlock Text="Bottom" Margin="145,0,0,24" HorizontalAlignment="Left" VerticalAlignment="Bottom" Foreground="{StaticResource MutedTextBrush}" FontSize="11" />
+                            <TextBlock Text="Left" Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="{StaticResource MutedTextBrush}" FontSize="11" />
+                            <TextBlock Text="Right" Margin="205,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="{StaticResource MutedTextBrush}" FontSize="11" />
+                            <CheckBox x:Name="cbTop"
+                                      IsChecked="True"
+                                      Margin="105,22,0,0"
+                                      HorizontalAlignment="Left"
+                                      VerticalAlignment="Top"
+                                      Style="{StaticResource BigCheckBox}" />
+                            <CheckBox x:Name="cbRight"
+                                      IsChecked="True"
+                                      Margin="169,0,0,0"
+                                      HorizontalAlignment="Left"
+                                      VerticalAlignment="Center"
+                                      Style="{StaticResource BigCheckBox}" />
+                            <CheckBox x:Name="cbBot"
+                                      Margin="105,138,0,0"
+                                      HorizontalAlignment="Left"
+                                      VerticalAlignment="Top"
+                                      Style="{StaticResource BigCheckBox}" />
+                            <CheckBox x:Name="cbLeft"
+                                      Margin="41,0,0,0"
+                                      HorizontalAlignment="Left"
+                                      VerticalAlignment="Center"
+                                      Style="{StaticResource BigCheckBox}" />
+                        </Grid>
+                    </Border>
+
+                    <Grid Height="40" VerticalAlignment="Bottom">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="btnSelectViews"
+                                Grid.Column="0"
+                                Height="40"
+                                Content="Select Views"
+                                Style="{StaticResource ModernButton}">
+                            <Button.IsEnabled>
+                                <Binding ElementName="rbSelectedViews" Path="IsChecked" />
+                            </Button.IsEnabled>
+                        </Button>
+                        <Button x:Name="btnApply"
+                                Grid.Column="2"
+                                Height="40"
+                                Content="Apply"
+                                Style="{StaticResource PrimaryButton}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

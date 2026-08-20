@@ -1,0 +1,662 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Export Linked Sheets to DWG"
+    Height="720"
+    Width="1180"
+    MinHeight="560"
+    MinWidth="1150"
+    WindowStartupLocation="CenterScreen"
+    ResizeMode="CanResizeWithGrip"
+    WindowStyle="None"
+    AllowsTransparency="True"
+    Background="Transparent">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#F4F6F8" />
+        <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#0C1E3F" />
+        <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#18345F" />
+        <SolidColorBrush x:Key="SoftFillBrush" Color="#E8EDF3" />
+        <SolidColorBrush x:Key="SoftHoverBrush" Color="#DCE4EE" />
+        <SolidColorBrush x:Key="BorderBrush" Color="#D0D7DE" />
+        <SolidColorBrush x:Key="TextBrush" Color="#172033" />
+        <SolidColorBrush x:Key="MutedTextBrush" Color="#667085" />
+        <SolidColorBrush x:Key="DisabledTextBrush" Color="#98A2B3" />
+
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="Background" Value="{StaticResource SoftFillBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="12,7" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="buttonBorder"
+                                CornerRadius="6"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="buttonBorder"
+                                        Property="Background"
+                                        Value="{StaticResource SoftHoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.55" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryButton"
+               TargetType="Button"
+               BasedOn="{StaticResource ModernButton}">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="buttonBorder"
+                                CornerRadius="6"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="buttonBorder"
+                                        Property="Background"
+                                        Value="{StaticResource PrimaryHoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.55" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="InputComboBox" TargetType="ComboBox">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+            <Setter Property="Background" Value="{StaticResource SoftFillBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <Border x:Name="comboBorder"
+                                    CornerRadius="6"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}">
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="30"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <ContentPresenter Grid.Column="0"
+                                                    Margin="{TemplateBinding Padding}"
+                                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                    Content="{TemplateBinding SelectionBoxItem}"
+                                                    ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                    ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"/>
+
+                                    <Border Grid.Column="1"
+                                            Background="Transparent">
+                                        <Path Width="8"
+                                            Height="5"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Fill="{StaticResource TextBrush}"
+                                            Stretch="Fill"
+                                            Data="M 0 0 L 8 0 L 4 5 Z"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <ToggleButton x:Name="toggleButton"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        Focusable="False"
+                                        ClickMode="Press"
+                                        IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Background="Transparent"/>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+
+                            <Popup x:Name="PART_Popup"
+                                Placement="Bottom"
+                                IsOpen="{TemplateBinding IsDropDownOpen}"
+                                AllowsTransparency="True"
+                                Focusable="False"
+                                PopupAnimation="Fade">
+                                <Border Margin="0,4,0,0"
+                                        MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                        MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                        Background="White"
+                                        BorderBrush="{StaticResource BorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="6">
+                                    <ScrollViewer Margin="2"
+                                                SnapsToDevicePixels="True">
+                                        <StackPanel IsItemsHost="True"
+                                                    KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="comboBorder"
+                                        Property="Background"
+                                        Value="{StaticResource SoftHoverBrush}"/>
+                            </Trigger>
+
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="comboBorder"
+                                        Property="BorderBrush"
+                                        Value="{StaticResource PrimaryBrush}"/>
+                            </Trigger>
+
+                            <Trigger Property="IsDropDownOpen" Value="True">
+                                <Setter TargetName="comboBorder"
+                                        Property="BorderBrush"
+                                        Value="{StaticResource PrimaryBrush}"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BigCheckBox" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Grid Width="20" Height="20">
+                            <Border x:Name="box"
+                                    CornerRadius="3"
+                                    Background="White"
+                                    BorderBrush="#AAB4C0"
+                                    BorderThickness="1" />
+                            <Path x:Name="check"
+                                  Stroke="{StaticResource PrimaryBrush}"
+                                  StrokeThickness="2"
+                                  Data="M 4 9 L 8 14 L 16 5"
+                                  Visibility="Collapsed" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="check" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SheetGridStyle" TargetType="DataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False" />
+            <Setter Property="CanUserAddRows" Value="False" />
+            <Setter Property="CanUserDeleteRows" Value="False" />
+            <Setter Property="CanUserReorderColumns" Value="True" />
+            <Setter Property="CanUserResizeColumns" Value="True" />
+            <Setter Property="CanUserSortColumns" Value="True" />
+            <Setter Property="SelectionMode" Value="Extended" />
+            <Setter Property="SelectionUnit" Value="FullRow" />
+            <Setter Property="HeadersVisibility" Value="Column" />
+            <Setter Property="GridLinesVisibility" Value="Horizontal" />
+            <Setter Property="HorizontalGridLinesBrush" Value="#E6E9ED" />
+            <Setter Property="VerticalGridLinesBrush" Value="Transparent" />
+            <Setter Property="RowBackground" Value="White" />
+            <Setter Property="AlternatingRowBackground" Value="#FAFBFC" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="RowHeight" Value="34" />
+            <Setter Property="ColumnHeaderHeight" Value="36" />
+            <Setter Property="FrozenColumnCount" Value="2" />
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#F7F8FA" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="0,0,1,1" />
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+        </Style>
+
+        <Style TargetType="DataGridCell">
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="8,0" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#DCE7F5" />
+                    <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SheetTextLeftStyle" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="TextAlignment" Value="Left" />
+            <Setter Property="Margin" Value="2,0,0,0" />
+        </Style>
+
+        <Style x:Key="SheetTextCenterStyle" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="TextAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="DocumentGroupStyle" TargetType="GroupItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="GroupItem">
+                        <Expander IsExpanded="False"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch">
+                            <Expander.Header>
+                                <Border Background="#E8EDF3"
+                                        BorderBrush="{StaticResource BorderBrush}"
+                                        BorderThickness="0,1,0,1"
+                                        Padding="8,6"
+                                        HorizontalAlignment="Left"
+                                        Width="{Binding ActualWidth,
+                                                RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}"
+                                        Margin="0,0,28,0">
+
+                                    <Grid HorizontalAlignment="Stretch">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="130"/>
+                                            <ColumnDefinition Width="125"/>
+                                            <ColumnDefinition Width="32"/>
+                                            <ColumnDefinition Width="32"/>
+                                            <ColumnDefinition Width="64"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Grid.Column="0"
+                                                Text="{Binding Name}"
+                                                FontWeight="SemiBold"
+                                                Foreground="{StaticResource PrimaryBrush}"
+                                                VerticalAlignment="Center"
+                                                TextTrimming="CharacterEllipsis"
+                                                Margin="4,0,10,0"/>
+
+                                        <TextBlock Grid.Column="1"
+                                                Tag="DocumentSelectionCount"
+                                                Text="selected 0/0 sheets"
+                                                Foreground="{StaticResource MutedTextBrush}"
+                                                VerticalAlignment="Center"
+                                                HorizontalAlignment="Right"
+                                                TextAlignment="Right"
+                                                Margin="0,0,10,0"/>
+
+                                        <CheckBox Grid.Column="2"
+                                                Content="Select all sheets"
+                                                Tag="DocumentSelectAll"
+                                                IsThreeState="True"
+                                                VerticalAlignment="Center"
+                                                HorizontalAlignment="Right"
+                                                Foreground="{StaticResource MutedTextBrush}"
+                                                Margin="0,0,8,0"/>
+
+                                        <Button Grid.Column="3"
+                                                Tag="DocumentMoveUp"
+                                                Content="▲"
+                                                Width="22"
+                                                Height="22"
+                                                Padding="0"
+                                                Margin="2,0" Foreground="{StaticResource MutedTextBrush}"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"/>
+
+                                        <Button Grid.Column="4"
+                                                Tag="DocumentMoveDown"
+                                                Content="▼"
+                                                Width="22"
+                                                Height="22"
+                                                Padding="0"
+                                                Margin="2,0" Foreground="{StaticResource MutedTextBrush}"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </Expander.Header>
+
+                            <ItemsPresenter HorizontalAlignment="Stretch"/>
+                        </Expander>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <Border CornerRadius="14"
+            Background="{StaticResource WindowBackgroundBrush}"
+            BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="42" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border x:Name="TitleBar"
+                    Grid.Row="0"
+                    Background="{StaticResource WindowBackgroundBrush}"
+                    CornerRadius="14,14,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="34" />
+                        <ColumnDefinition Width="42" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Margin="16,0,0,0"
+                               VerticalAlignment="Center"
+                               FontSize="14"
+                               FontWeight="ExtraLight"
+                               Foreground="{StaticResource TextBrush}"
+                               Text="Export DWG Multi-Models" />
+
+                    <TextBlock Grid.Column="1"
+                               Text="ⓘ"
+                               FontSize="16"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"
+                               Cursor="Help"
+                               Foreground="{StaticResource PrimaryBrush}">
+                        <TextBlock.ToolTip>
+                            <Border Background="White"
+                                    BorderBrush="{StaticResource BorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="4"
+                                    Padding="10">
+                                <StackPanel>
+                                    <TextBlock Text="Print Linked Sheets"
+                                               FontWeight="SemiBold" />
+                                    <TextBlock Text="Select sheets from host and linked Revit models."
+                                               Margin="0,3,0,0"
+                                               Foreground="{StaticResource MutedTextBrush}" />
+                                    <Separator Margin="0,7" />
+                                    <TextBlock Text="© 2026 Tram Nguyen Duc"
+                                               Foreground="{StaticResource MutedTextBrush}" />
+                                </StackPanel>
+                            </Border>
+                        </TextBlock.ToolTip>
+                    </TextBlock>
+
+                    <Button x:Name="closeButton"
+                            Grid.Column="2"
+                            Content="close"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Foreground="{StaticResource TextBrush}"
+                            FontSize="13"
+                            FontWeight="ExtraLight"
+                            Cursor="Hand" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="1"
+                    Margin="10,0,10,10"
+                    Padding="14"
+                    CornerRadius="10"
+                    Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="12" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="10" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="12" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <TextBlock Text="Documents"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextBrush}" />
+                            <TextBlock x:Name="documentSelectionText"
+                                       Margin="0,3,0,0"
+                                       Text="Please select your desired document(s) to export"
+                                       FontSize="12"
+                                       Foreground="{StaticResource MutedTextBrush}" />
+                        </StackPanel>
+
+                        <Button x:Name="selectDocumentsButton"
+                                Grid.Column="1"
+                                Width="132"
+                                Height="32"
+                                Content="Select Documents"
+                                Foreground="{StaticResource MutedTextBrush}"
+                                Style="{StaticResource ModernButton}" />
+
+                    </Grid>
+
+                    <Border Grid.Row="2"
+                            Padding="10"
+                            CornerRadius="8"
+                            Background="#FAFBFC"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <CheckBox x:Name="selectAllCheckBox"
+                                      VerticalAlignment="Center"
+                                      Content="Select all visible sheets"
+                                      Foreground="{StaticResource TextBrush}" />
+
+                            <ComboBox x:Name="filterDrop"
+                                      Grid.Column="2"
+                                      Width="160"
+                                      ToolTip="This one just a filter what you can see"
+                                      Style="{StaticResource InputComboBox}"
+                                      Foreground="{StaticResource TextBrush}">
+                                <ComboBoxItem Content="All sheets" />
+                                <ComboBoxItem Content="Selected only" />
+                                <ComboBoxItem Content="Unselected only" />
+                            </ComboBox>
+
+                            <TextBox x:Name="searchTextBox"
+                                     Grid.Column="4"
+                                     Height="32"
+                                     Padding="9,5"
+                                     VerticalContentAlignment="Center"
+                                     HorizontalAlignment="Stretch"
+                                     BorderBrush="{StaticResource BorderBrush}"
+                                     ToolTip="Search sheet number, name, revision or parameter value"
+                                     FontStyle="Italic" FontWeight="ExtraLight" />
+
+                            <StackPanel Grid.Column="6"
+                                        Orientation="Horizontal"
+                                        VerticalAlignment="Center">
+                                <Button x:Name="removeColumnButton"
+                                    Margin="0,0,8,0"
+                                    Width="34"
+                                    Height="32"
+                                    Content="−"
+                                    FontSize="18"
+                                    ToolTip="Remove selected custom parameter column"
+                                    Style="{StaticResource ModernButton}" />
+
+                                <TextBlock
+                                    Width="100"
+                                    Text="Parameters"
+                                    FontSize="16"
+                                    Foreground="{StaticResource MutedTextBrush}"
+                                    TextAlignment="Center"
+                                    VerticalAlignment="Center" />
+
+                                <Button x:Name="addParameterButton"
+                                    Margin="8,0,0,0"
+                                    Width="34"
+                                    Height="32"
+                                    Content="+"
+                                    FontSize="18"
+                                    ToolTip="Add one or more parameter columns"
+                                    Style="{StaticResource ModernButton}" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <DataGrid
+                                x:Name="sheetsGrid"
+                                Grid.Row="4"
+                                IsReadOnly="True"
+                                SelectionMode="Extended"
+                                SelectionUnit="FullRow"
+                                CanUserSortColumns="False"
+                                HorizontalScrollBarVisibility="Auto"
+                                VerticalScrollBarVisibility="Auto"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch"
+                                AutoGenerateColumns="False"
+                                CanUserAddRows="False"
+                                CanUserDeleteRows="False"
+                                CanUserReorderColumns="True"
+                                Style="{StaticResource SheetGridStyle}"
+                                ItemsSource="{Binding Sheets}">
+                        <DataGrid.GroupStyle>
+                            <GroupStyle ContainerStyle="{StaticResource DocumentGroupStyle}" />
+                        </DataGrid.GroupStyle>
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header=""
+                                                    Width="42"
+                                                    CanUserSort="False"
+                                                    CanUserReorder="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                  Tag="SheetSelect"
+                                                  HorizontalAlignment="Center"
+                                                  Style="{StaticResource BigCheckBox}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+
+                            <DataGridTextColumn Header="Sheet Number"
+                                                Width="130"
+                                                ElementStyle="{StaticResource SheetTextLeftStyle}"
+                                                Binding="{Binding SheetNumber}" />
+
+                            <DataGridTextColumn Header="Sheet Name"
+                                                Width="360"
+                                                MinWidth="260"
+                                                ElementStyle="{StaticResource SheetTextLeftStyle}"
+                                                Binding="{Binding SheetName}" />
+
+                            <DataGridTextColumn Header="Current Revision"
+                                                Width="150"
+                                                ElementStyle="{StaticResource SheetTextCenterStyle}"
+                                                Binding="{Binding CurrentRevision}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Grid Grid.Row="6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Orientation="Horizontal"
+                                    VerticalAlignment="Center">
+                            <TextBlock x:Name="selectedSheetsText"
+                                       Text="0 sheets selected"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextBrush}" />
+                            <TextBlock Text="  •  "
+                                       Foreground="{StaticResource MutedTextBrush}" />
+                            <TextBlock x:Name="documentCountText"
+                                       Text="0 documents"
+                                       Foreground="{StaticResource MutedTextBrush}" />
+                        </StackPanel>
+
+                        <Button x:Name="cancelButton"
+                                Grid.Column="1"
+                                Width="92"
+                                Height="34"
+                                Content="Cancel"
+                                Style="{StaticResource ModernButton}" />
+
+                        <Button x:Name="nextButton"
+                                Grid.Column="3"
+                                Width="118"
+                                Height="34"
+                                Content="Export"
+                                Style="{StaticResource PrimaryButton}" />
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

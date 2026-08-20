@@ -1,0 +1,7 @@
+title: "Quick Fillet"
+tooltip: "Create fillet arcs at joined straight Detail Lines."
+author: "Nguyen Duc Tram"
+min_revit_version: "2023"
+max_revit_version: "2023"
+assembly: "2023/TramTools.dll"
+command_class: "TramTools.Annotation.QuickFilletCommand"

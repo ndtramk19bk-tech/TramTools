@@ -1,0 +1,7 @@
+title: "Export CAD"
+tooltip: "Export selected Sheets from current or linked Revit models to DWG."
+author: "Nguyen Duc Tram"
+min_revit_version: "2026"
+max_revit_version: "2026"
+assembly: "2026/TramTools.dll"
+command_class: "TramTools.Print.ExportCadCommand"

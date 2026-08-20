@@ -1,0 +1,7 @@
+title: "Merge Floors"
+tooltip: "Merge selected Floors into one Floor."
+author: "Nguyen Duc Tram"
+min_revit_version: "2027"
+max_revit_version: "2027"
+assembly: "2027/TramTools.dll"
+command_class: "TramTools.Print.MergeFloorsCommand"
