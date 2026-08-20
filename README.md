@@ -6,6 +6,8 @@ contains a separate DLL for each declared Revit host version.
 All tools are unrestricted. TramTools requires no account, email address,
 Free/Premium plan, subscription, or usage limit.
 
+This pyRevit extension does not collect or transmit usage data.
+
 ## Install
 
 1. Open **pyRevit > Extensions**.
@@ -15,10 +17,6 @@ Free/Premium plan, subscription, or usage limit.
 Do not install the native TramTools `.addin` package at the same time.
 
 pyRevit selects the command bundle and DLL that exactly match the running Revit version.
-
-TramTools uses anonymous, best-effort telemetry only to guide tool development.
-It does not collect names, email addresses, computer names, model names, or file
-paths, and telemetry never controls tool access. See [TELEMETRY.md](TELEMETRY.md).
 
 The Extension Manager entry becomes available after the TramTools registry pull request is accepted by pyRevit. Until then, advanced users can use **Add and install** with `https://github.com/ndtramk19bk-tech/TramTools.git`.
 

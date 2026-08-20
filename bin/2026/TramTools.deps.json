@@ -10,8 +10,7 @@
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.0",
           "Microsoft.Extensions.Logging.Abstractions": "10.0.0",
-          "PDFsharp": "6.2.4",
-          "TramTools.pyRevit.Core": "1.0.0"
+          "PDFsharp": "6.2.4"
         },
         "runtime": {
           "TramTools.dll": {}
@@ -78,14 +77,6 @@
             "fileVersion": "6.2.4.7675"
           }
         }
-      },
-      "TramTools.pyRevit.Core/1.0.0": {
-        "runtime": {
-          "TramTools.pyRevit.Core.dll": {
-            "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0"
-          }
-        }
       }
     }
   },
@@ -115,11 +106,6 @@
       "sha512": "sha512-GhTr9F1uOYXHCIEOB5PXIgqn5a8WLsJL2m0eewTA0IvY1j6N4HGXHKKmEyB90/N6vrjmYamf41V9zbmdW2HY3g==",
       "path": "pdfsharp/6.2.4",
       "hashPath": "pdfsharp.6.2.4.nupkg.sha512"
-    },
-    "TramTools.pyRevit.Core/1.0.0": {
-      "type": "project",
-      "serviceable": false,
-      "sha512": ""
     }
   }
 }

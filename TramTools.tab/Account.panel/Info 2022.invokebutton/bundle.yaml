@@ -1,5 +1,5 @@
 title: "Info"
-tooltip: "View TramTools information, account status, language, and updates."
+tooltip: "View TramTools version, language, and updates."
 author: "Nguyen Duc Tram"
 min_revit_version: "2022"
 max_revit_version: "2022"
