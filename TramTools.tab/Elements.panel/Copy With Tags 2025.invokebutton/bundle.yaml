@@ -1,7 +1,0 @@
-title: "Copy w\nTags"
-tooltip: "Copy Elements together with their Tags across multiple Views."
-author: "Nguyen Duc Tram"
-min_revit_version: "2025"
-max_revit_version: "2025"
-assembly: "2025/TramTools.dll"
-command_class: "TramTools.Print.CopyWithTagsCommand"

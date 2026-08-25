@@ -1,7 +1,0 @@
-title: "Line Dimension"
-tooltip: "Create a chained Dimension from selected parallel elements."
-author: "Nguyen Duc Tram"
-min_revit_version: "2023"
-max_revit_version: "2023"
-assembly: "2023/TramTools.dll"
-command_class: "TramTools.Annotation.LineDimensionCommand"

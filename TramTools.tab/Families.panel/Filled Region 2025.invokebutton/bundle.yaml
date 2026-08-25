@@ -1,7 +1,0 @@
-title: "Filled\nRegion"
-tooltip: "Match Filled Regions to a type or start the native command."
-author: "Nguyen Duc Tram"
-min_revit_version: "2025"
-max_revit_version: "2025"
-assembly: "2025/TramTools.dll"
-command_class: "TramTools.Print.FilledRegionCommand"

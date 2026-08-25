@@ -1,7 +1,0 @@
-title: "Organize"
-tooltip: "Reorganize Sheets using Project Browser grouping rules."
-author: "Nguyen Duc Tram"
-min_revit_version: "2023"
-max_revit_version: "2023"
-assembly: "2023/TramTools.dll"
-command_class: "TramTools.Print.OrganizeCommand"

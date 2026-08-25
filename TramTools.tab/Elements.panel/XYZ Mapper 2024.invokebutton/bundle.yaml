@@ -1,7 +1,0 @@
-title: "XYZ\nMapper"
-tooltip: "Map element X, Y, and Z coordinates to instance Length parameters."
-author: "Nguyen Duc Tram"
-min_revit_version: "2024"
-max_revit_version: "2024"
-assembly: "2024/TramTools.dll"
-command_class: "TramTools.Print.XyzMapperCommand"

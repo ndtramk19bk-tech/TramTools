@@ -1,7 +1,0 @@
-title: "Print"
-tooltip: "Print Sheets from the current model or linked Revit models into one PDF."
-author: "Nguyen Duc Tram"
-min_revit_version: "2023"
-max_revit_version: "2023"
-assembly: "2023/TramTools.dll"
-command_class: "TramTools.Print.PrintCommand"

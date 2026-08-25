@@ -1,7 +1,0 @@
-title: "Snap Framings"
-tooltip: "Snap Structural Framing location lines to a planar target."
-author: "Nguyen Duc Tram"
-min_revit_version: "2027"
-max_revit_version: "2027"
-assembly: "2027/TramTools.dll"
-command_class: "TramTools.Print.SnapFramingsCommand"

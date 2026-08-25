@@ -1,7 +1,0 @@
-title: "Tab Thumbnails"
-tooltip: "Toggle preview images inside open Revit View tabs."
-author: "Nguyen Duc Tram"
-min_revit_version: "2027"
-max_revit_version: "2027"
-assembly: "2027/TramTools.dll"
-command_class: "TramTools.ViewThumbnailsCommand"
