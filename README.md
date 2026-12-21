@@ -8,7 +8,9 @@
 
 Repo này là **kênh tải chính thức**: chỉ chứa bộ cài và ghi chú phát hành. Mã nguồn không công khai tại đây.
 
-**[⬇ Tải bản mới nhất](https://github.com/ndtramk19bk-tech/TramTools/releases/latest)**
+**[⬇ Tải bản mới nhất](https://github.com/ndtramk19bk-tech/TramTools/releases/latest/download/TramTools_Installer.exe)**
+
+Bấm nút trên để tải thẳng bộ cài `TramTools_Installer.exe`. Ghi chú các phiên bản xem ở mục [Releases](https://github.com/ndtramk19bk-tech/TramTools/releases).
 
 ## Các công cụ
 
@@ -35,7 +37,7 @@ Repo này là **kênh tải chính thức**: chỉ chứa bộ cài và ghi chú
 ## Cài đặt
 
 1. Đóng Autodesk Revit.
-2. Tải `TramTools_Installer_<phiên bản>.exe` trong [bản phát hành mới nhất](https://github.com/ndtramk19bk-tech/TramTools/releases/latest).
+2. Tải [`TramTools_Installer.exe`](https://github.com/ndtramk19bk-tech/TramTools/releases/latest/download/TramTools_Installer.exe) (luôn là bản mới nhất).
 3. Chạy bộ cài, tick các phiên bản Revit cần cài rồi bấm **Install**.
 4. Mở Revit, chọn **TramTools > Account > Info**, đăng nhập bằng email và mã OTP (kiểm tra cả thư mục Spam/Junk).
 
