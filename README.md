@@ -49,7 +49,7 @@ After that, TramTools updates itself from this page: when a new release is out, 
 | --- | --- | --- |
 | Free | Limited trial uses | 200-credit sign-in gift, once per computer |
 | Pro · 1 month | Every tool, no limit | 500 credits for the month |
-| Pro · 12 months | Every tool, no limit | 5,250 credits for the year |
+| Pro · 12 months | Every tool, no limit | 6,000 credits for the year |
 | Premium · lifetime | Every tool, no limit | 500-credit gift, then 10 per day (up to 50 per week) |
 
 Extra AI credit packs never expire. Prices and payment (VietQR bank transfer) are in **TramTools > Account > Info > Upgrade**. Premium is arranged with the author: Tram.ngdc@gmail.com.
