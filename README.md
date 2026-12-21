@@ -1,21 +1,21 @@
-# TramTools — Productivity Tools for Autodesk Revit
+# TramTools — Bộ công cụ tăng năng suất cho Autodesk Revit
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/e6342560-4410-4179-84ee-89a2cbca25c9" alt="TramTools for Autodesk Revit" width="660" />
+  <img src="https://github.com/user-attachments/assets/e6342560-4410-4179-84ee-89a2cbca25c9" alt="TramTools cho Autodesk Revit" width="660" />
 </p>
 
-**TramTools** is a productivity add-in for **Autodesk Revit 2022–2027**. It speeds up everyday BIM work: printing and exporting, view management, annotation, modelling helpers and an AI assistant that works inside the open model.
+**TramTools** là add-in cho **Autodesk Revit 2022–2027**, giúp làm nhanh các việc BIM hằng ngày: in và xuất file, quản lý view, ghi kích thước, hỗ trợ dựng hình, và một trợ lý AI làm việc ngay trong mô hình đang mở.
 
-This repository is the **official download channel**: it holds the installers and release notes only. The source code is not published here.
+Repo này là **kênh tải chính thức**: chỉ chứa bộ cài và ghi chú phát hành. Mã nguồn không công khai tại đây.
 
-**[⬇ Download the latest release](https://github.com/ndtramk19bk-tech/TramTools/releases/latest)**
+**[⬇ Tải bản mới nhất](https://github.com/ndtramk19bk-tech/TramTools/releases/latest)**
 
-## Tools
+## Các công cụ
 
-| Ribbon panel | Tools |
+| Panel trên Ribbon | Công cụ |
 | --- | --- |
-| Account | Info (sign-in, plan, language, updates) · Donate |
-| AI | **Tony Assistant**: chat about the open model or ask Tony to do the work (Revit 2024, 2025 and 2026) |
+| Account | Info (đăng nhập, gói, ngôn ngữ, cập nhật) · Donate |
+| AI | **Tony Assistant**: hỏi về mô hình đang mở hoặc nhờ Tony làm giúp (Revit 2024, 2025 và 2026) |
 | Export | Print · Export CAD · Export IFC |
 | Views | View Manager |
 | Toggles | Tab Thumbnails · Tab Coloring · Tab Documents |
@@ -26,40 +26,36 @@ This repository is the **official download channel**: it holds the installers an
 | External | Overlay Markups · Navis Viewpoints |
 | Modify | SnapShot 4K · Copy VG · Paste VG · Size Colorize |
 
-## Compatibility
+## Tương thích
 
 - Windows 64-bit
-- Autodesk Revit 2022, 2023, 2024, 2025, 2026 and 2027
-- An internet connection: each tool checks your account when it starts.
+- Autodesk Revit 2022, 2023, 2024, 2025, 2026 và 2027
+- Cần kết nối Internet: mỗi tool kiểm tra tài khoản khi khởi động.
 
-## Installation
+## Cài đặt
 
-1. Close Autodesk Revit.
-2. Download `TramTools_Installer_<version>.exe` from the [latest release](https://github.com/ndtramk19bk-tech/TramTools/releases/latest).
-3. Run the installer, tick your Revit versions and click **Install**.
-4. Open Revit, select **TramTools > Account > Info**, sign in with your email and the OTP code (check Spam/Junk too).
+1. Đóng Autodesk Revit.
+2. Tải `TramTools_Installer_<phiên bản>.exe` trong [bản phát hành mới nhất](https://github.com/ndtramk19bk-tech/TramTools/releases/latest).
+3. Chạy bộ cài, tick các phiên bản Revit cần cài rồi bấm **Install**.
+4. Mở Revit, chọn **TramTools > Account > Info**, đăng nhập bằng email và mã OTP (kiểm tra cả thư mục Spam/Junk).
 
-After that, TramTools updates itself from this page: when a new release is out, close and reopen Revit.
+Sau đó TramTools tự cập nhật từ trang này: khi có bản mới, chỉ cần đóng và mở lại Revit.
 
-> The installer is not code-signed yet, so Windows may show an **Unknown Publisher** or SmartScreen warning. Only download TramTools from this repository.
+> Bộ cài chưa được ký số (code-signed) nên Windows có thể hiện cảnh báo **Unknown Publisher** hoặc SmartScreen. Chỉ tải TramTools từ repo này.
 
-## Plans
+## Các gói
 
-| Plan | Tools | Tony Assistant AI credits |
+| Gói | Công cụ | Credit AI cho Tony Assistant |
 | --- | --- | --- |
-| Free | Limited trial uses | 200-credit sign-in gift, once per computer |
-| Pro · 1 month | Every tool, no limit | 500 credits for the month |
-| Pro · 12 months | Every tool, no limit | 6,000 credits for the year |
-| Premium · lifetime | Every tool, no limit | 500-credit gift, then 10 per day (up to 50 per week) |
+| Free | Dùng thử, có giới hạn lượt | Tặng 200 credit khi đăng nhập, một lần mỗi máy |
+| Pro · 1 tháng | Dùng tất cả tool không giới hạn | 500 credit dùng trong tháng |
+| Pro · 12 tháng | Dùng tất cả tool không giới hạn | 6.000 credit dùng cả năm |
+| Premium · vĩnh viễn | Dùng tất cả tool không giới hạn | Tặng 500 credit, sau đó 10 credit/ngày (tối đa 50 credit/tuần) |
 
-Extra AI credit packs never expire. Prices and payment (VietQR bank transfer) are in **TramTools > Account > Info > Upgrade**. Premium is arranged with the author: Tram.ngdc@gmail.com.
+Gói credit AI mua thêm không hết hạn. Giá và cách thanh toán (chuyển khoản VietQR) xem trong **TramTools > Account > Info > Nâng cấp**. Gói Premium mua trực tiếp với tác giả: Tram.ngdc@gmail.com.
 
-**Tony Assistant and your data:** questions, model data and the C# that Tony writes are sent to DeepSeek through the TramTools server; the server keeps only token counts. Every change Tony makes is one Ctrl+Z.
+**Tony Assistant và dữ liệu của bạn:** câu hỏi, dữ liệu mô hình và code C# do Tony viết được gửi đến DeepSeek qua máy chủ TramTools; máy chủ chỉ lưu số token. Mỗi thay đổi Tony làm trên mô hình là một lần Ctrl+Z.
 
-## Feedback
+## Góp ý
 
-Found a bug or have an idea for a Revit tool? [Open an issue](https://github.com/ndtramk19bk-tech/TramTools/issues) and describe what you do by hand today, which elements or views are involved, and the result you expect.
-
----
-
-**Tiếng Việt:** TramTools là add-in tăng năng suất cho Revit 2022–2027. Repo này chỉ dùng để phát hành: tải bộ cài trong mục [Releases](https://github.com/ndtramk19bk-tech/TramTools/releases/latest), cài đặt, rồi đăng nhập ở **TramTools > Account > Info**. Sau đó TramTools tự cập nhật. Mã nguồn không công khai tại đây.
+Gặp lỗi hoặc có ý tưởng tool Revit mới? [Mở một issue](https://github.com/ndtramk19bk-tech/TramTools/issues) và mô tả: việc bạn đang làm tay trong Revit, các đối tượng hoặc view liên quan, và kết quả bạn mong muốn.
